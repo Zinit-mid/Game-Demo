@@ -1,1 +1,19 @@
-{"name":"game-demo","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build","test":"node --test tests.mjs"},"dependencies":{"@babylonjs/core":"8.56.2"},"devDependencies":{"prettier":"3.10.3","typescript":"5.9.3","vite":"6.4.6","vite-plugin-singlefile":"2.3.4"}}
+{
+  "name": "game-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test tests.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "8.56.2"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

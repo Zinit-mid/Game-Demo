@@ -1,1 +1,9 @@
-{"compilerOptions":{"module":"ESNext","moduleResolution":"Bundler","target":"ES2022","skipLibCheck":true,"types":["vite/client"]}}
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "skipLibCheck": true,
+    "types": ["vite/client"]
+  }
+}
