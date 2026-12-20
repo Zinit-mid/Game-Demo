@@ -41,3 +41,15 @@ story.ts chứa cấu trúc lưu, manh mối, kết quả và thông số kiếm
 ## Kiểm tra đường chơi
 
 Chạy npm run dev rồi chạy node browser-check.cjs trong cửa sổ khác sau khi cài Playwright và Chromium cho môi trường kiểm thử. Kịch bản dùng API chỉ tồn tại ở bản dev, đưa nhân vật tới từng điểm để kiểm tra logic, không đo thời lượng chơi.
+
+## Bản 0.2 — Nhân vật và bản đồ
+
+Nhấn M hoặc chạm bản đồ để xem toàn thôn, nhấn lại để thu nhỏ. Mũi tên ngọc là vị trí và hướng camera. Hình thoi vàng là mục tiêu. Chấm đỏ là địch. Bắc nằm phía trên. Vẫn có thể bị tấn công khi xem bản đồ.
+
+Mô hình người chơi nằm trong hero.glb, nạp và phối chuyển động qua avatar.ts. NPC và tà vật dùng art.ts. Bản đồ đọc vị trí trên mặt XZ trong map.ts. Để tạo lại GLB tùy chọn, tải models/kenji_formal.glb từ phiên bản Avatar Studio trong ASSETS.md rồi thực hiện trong thư mục dự án.
+
+```
+blender -b -t 4 -P tailor.py -- kenji_formal.glb
+npm install --no-save --package-lock=false @gltf-transform/core@4.5.1 @gltf-transform/functions@4.5.1
+node pack-avatar.mjs
+```

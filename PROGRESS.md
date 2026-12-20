@@ -28,3 +28,10 @@ Trung vị 157,5 ms, p95 theo hạng gần nhất 223 ms. Mẫu ngắn, không �
 1. Kiểm tra trọn tuyến trên Chrome Windows với GPU, đo ba vị trí rồi tối ưu hoạt cảnh, vật liệu và số lần vẽ.
 2. Thay người cầm đèn bằng GLB có rig, trộn chuyển động và kiểm tra điểm tiếp xúc chân, đèn và kiếm. Dựng bờ dốc, bóng tiếp xúc và mưa trên nước.
 3. Kiểm thử né, hồi sinh, tấn công liên tục và cảm ứng. Điều chỉnh nhịp nhiệm vụ sau khi đo người chơi lần đầu.
+
+## 0.2 — thay đổi sau đợt 0.1
+
+- Đã thay người chơi bằng hero.glb có da, xương, tóc, áo choàng, đai và giáp. Hai clip đứng và bước đi phối theo tốc độ. Khử trôi hông của clip Walk. Gắn vị trí đèn và kiếm theo xương bàn tay. Các mục về hình khối và dung lượng ở trên là lịch sử bản 0.1.
+- Bản đồ góc phải và bản đồ toàn thôn M có đường, tường, cầu, tên địa điểm, hướng nhìn, địch và mục tiêu. Mở bản đồ không tạm dừng.
+- Thử Chromium Linux trên bản HTML cục bộ, chụp màn hình tiêu đề, cổng, bản đồ lớn. Bốn kiểm thử logic đạt. Đã chạy hai nhánh bằng API phát triển sau thay nhân vật, trước tinh chỉnh hướng xoay cuối. Chưa đo lại FPS hoặc thử thiết bị di động.
+- Cần tiếp tục với clip chạy, né và đánh kiếm riêng, xử lý xuyên vạt áo khi sải chân, nắm chuôi kiếm, chuyển động tóc và đổi NPC. Hiện chạy tăng nhịp Walk. Đòn đánh, né và nâng đèn vẫn phối bằng mã.

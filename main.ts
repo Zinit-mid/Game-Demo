@@ -1,3 +1,5 @@
+import { player } from "./avatar";
+import { radar, sizeMap } from "./map";
 import {
   engine,
   cam,
@@ -34,7 +36,7 @@ const $ = (id: string) => document.getElementById(id)!,
   ui = $("ui"),
   keys = new Set<string>();
 const map = world(),
-  hero = person(0, 0),
+  hero = player(),
   p = hero.root.position,
   ta = person(-2, 8, "883748"),
   lu = person(-5, 99, "427364"),
@@ -658,6 +660,7 @@ function strike(ranged = false) {
 function action(k: string) {
   if (!playing) return;
   if (k === "Escape") pause();
+  if (k === "KeyM") sizeMap();
   if (k === "KeyJ") journal();
   if (k === "Tab") lock = !lock;
   if (k === "KeyE" || k === "KeyQ") interact(k === "KeyQ");
@@ -994,6 +997,13 @@ function hud() {
               : s.well
                 ? 2
                 : 1;
+  radar(
+    p,
+    yaw,
+    spots,
+    s.end ? -1 : idx,
+    foes.filter((e) => e.root.isEnabled()).map((e) => e.pos),
+  );
   let arrow =
     idx < 0
       ? ""
@@ -1067,7 +1077,11 @@ function hud() {
   $("KeyR").textContent = cool ? "R " + Math.ceil(cool) + "s" : "R Kiếm khí";
   $("KeyQ").textContent = lit ? "Q Hạ đèn" : "Q Đèn";
 }
-home();
+hero.ready.then(home).catch((e) => {
+  console.error(e);
+  menu.innerHTML =
+    "Lỗi nạp hero.glb <button onclick=location.reload()>Thử lại</button>";
+});
 sync();
 let elapsed = 0,
   acc = 0,
@@ -1086,10 +1100,11 @@ engine.runRenderLoop(() => {
       lastHud = time;
     }
   }
+  if (!started) hero.root.rotation.y = 2.92;
   if (!started) hero.pose(elapsed * 2, 0, 0, false, 0, 0);
   let sn = Math.sin(yaw),
     cs = Math.cos(yaw),
-    d = started ? (boss.root.isEnabled() ? 8.6 : 4.3) : 6.7;
+    d = started ? (boss.root.isEnabled() ? 8.6 : 4.3) : 1.75;
   for (let i = 0.4; i < d; i += 0.14)
     if (blocked(p.x - sn * i, p.z - cs * i, 0.19)) {
       d = i;
@@ -1097,11 +1112,17 @@ engine.runRenderLoop(() => {
     }
   let viewPitch = pitch + (boss.root.isEnabled() ? 0.16 : 0);
   cam.position.set(
-    p.x - sn * d * Math.cos(viewPitch) + (started ? 0 : 1.5),
+    p.x - sn * d * Math.cos(viewPitch) + (started ? 0 : 0.45),
     1.43 + p.y + d * Math.sin(viewPitch),
     p.z - cs * d * Math.cos(viewPitch),
   );
-  cam.setTarget(new V(p.x + sn * 0.45, 1.34 + p.y, p.z + cs * 0.45));
+  cam.setTarget(
+    new V(
+      p.x + sn * 0.45 - (started ? 0 : 0.74),
+      (started ? 1.34 : 1.33) + p.y,
+      p.z + cs * 0.45,
+    ),
+  );
   light.position.copyFrom(hero.lamp.getAbsolutePosition());
   light.intensity = lit ? 3.4 : 1.1;
   marks.forEach((m) => {

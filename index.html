@@ -187,6 +187,31 @@
         max-width: 44%;
       }
     }
+    #radar {
+      inset: auto 2% auto auto;
+      top: calc(4% + 5.5em);
+      width: clamp(142px, 20vh, 205px);
+      height: auto;
+      border-radius: 50%;
+      border: 2px solid #ebcc91;
+      box-shadow: 0 2px 16px #091c25;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 0.94;
+    }
+    #radar.large {
+      top: 50%;
+      right: 50%;
+      transform: translate(50%, -50%);
+      width: min(72vh, 75vw);
+      border-radius: 14px;
+    }
+    @media (max-height: 500px) {
+      #radar {
+        width: 86px;
+        top: 23%;
+      }
+    }
   </style>
   <canvas id="view"></canvas>
   <div id="ui" hidden>
