@@ -35,3 +35,9 @@ Trung vị 157,5 ms, p95 theo hạng gần nhất 223 ms. Mẫu ngắn, không �
 - Bản đồ góc phải và bản đồ toàn thôn M có đường, tường, cầu, tên địa điểm, hướng nhìn, địch và mục tiêu. Mở bản đồ không tạm dừng.
 - Thử Chromium Linux trên bản HTML cục bộ, chụp màn hình tiêu đề, cổng, bản đồ lớn. Bốn kiểm thử logic đạt. Đã chạy hai nhánh bằng API phát triển sau thay nhân vật, trước tinh chỉnh hướng xoay cuối. Chưa đo lại FPS hoặc thử thiết bị di động.
 - Cần tiếp tục với clip chạy, né và đánh kiếm riêng, xử lý xuyên vạt áo khi sải chân, nắm chuôi kiếm, chuyển động tóc và đổi NPC. Hiện chạy tăng nhịp Walk. Đòn đánh, né và nâng đèn vẫn phối bằng mã.
+
+## 0.3 · An
+
+- Dựng lại phần đầu và gương mặt theo ảnh mẫu đã duyệt. Bổ sung áo choàng, ngọc, dây buộc, tóc và trang trí chỉ bạc. GLB dùng 80 khớp, 96.748 tam giác và hai clip. Họa tiết da gắn theo UV. Không dùng mesh mặt cũ.
+- Có trang xem nhân vật riêng và bản game dùng chung hero.glb. Đã kiểm tra cấu trúc GLB, chạy 4/4 bài logic, kiểm tra kiểu, dựng hai trang HTML tự chứa.
+- Chưa có mô phỏng tóc và vải, rig biểu cảm hoặc clip giao chiến chuyên dụng. Cần chỉnh tiếp nếp gấp vùng vai, tư thế cầm đồ và thử trên thiết bị di động. Không dùng bản này làm chuẩn hiệu năng cuối.

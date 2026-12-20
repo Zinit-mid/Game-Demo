@@ -12,3 +12,9 @@
 ## Người cầm đèn 0.2
 
 hero.glb dựng từ kenji_formal.glb trong [Avatar Studio](https://github.com/memoriesrohit/avatar-studio/tree/2fd9ec82fbe1613d40ae38aadcca3f410725f740), dựa trên Microsoft Rocketbox, MIT. Xem Rocketbox.md. Giữ đầu có kết cấu da, tay, khung xương, áo cơ sở, quần, giày và hai clip Idle, Walk. Dựng thêm tóc búi, giáp vai, vạt và đai, thay vật liệu và xử lý chuyển động. Blender 4.3.2 và glTF Transform 4.5.1. Không cần tải tài nguyên khi chơi.
+
+## An 0.3
+
+- Bản dựng mới dùng lại bộ xương, tay, áo nền, quần, giày và hai clip của nguồn Rocketbox qua Avatar Studio đã ghi ở trên. Xem Rocketbox.md.
+- an.py dựng đầu mới theo các mặt cắt, tạo mũi, hốc mắt, môi và cằm. face.png là ảnh chính diện tạo bằng công cụ tạo ảnh từ thiết kế An đã duyệt, chiếu UV lên khuôn mặt. Chưa rig mắt hoặc miệng riêng.
+- Tóc buộc, dây đỏ, cổ áo, áo choàng, hạc, đai, ngọc bội, tà áo và cổ giày được tạo riêng trong Blender. Kiếm và đèn đồng là phụ kiện do mã Babylon.js của dự án tạo. Không dùng tệp tài nguyên của Where Winds Meet.

@@ -6,7 +6,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "node --test tests.mjs",
-    "postbuild": "node notices.mjs"
+    "postbuild": "node notices.mjs",
+    "studio": "vite build --config studio.config.ts",
+    "poststudio": "node notices.mjs showroom/studio.html"
   },
   "dependencies": {
     "@babylonjs/core": "8.56.2",

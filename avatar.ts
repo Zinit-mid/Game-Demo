@@ -11,14 +11,37 @@ import source from "./hero.glb?url";
 export function player() {
   const root = node(),
     pivot = node(root),
-    lamp = lantern(root, -0.32, 0.7, 0, 0.52),
+    lamp = node(root, -0.32, 0.7, 0),
     blade = node(root);
   shape(root, 0, 0.022, 0, 0.88, 0.025, 0.64, "081423", 1);
-  shape(blade, 0, 0.59, 0, 0.055, 1, 0.022, "d5edef");
-  shape(blade, 0, 1.13, 0, 0.057, 0.1, 0.025, "d5edef", 0.1);
-  shape(blade, 0, 0.095, 0, 0.24, 0.034, 0.056, gold);
-  shape(blade, 0, -0.025, 0, 0.038, 0.25, 0.038, wood, 10);
-  shape(blade, 0, -0.15, 0, 0.052, 0.05, 0.052, gold, 10);
+  const bronze = "70422a",
+    trim = "bd9c6a";
+  shape(lamp, 0, 0, 0, 0.151, 0.192, 0.151, "ffba54", 10);
+  for (let a of [-1, 1]) {
+    shape(lamp, 0, a * 0.105, 0, 0.184, 0.026, 0.184, bronze, 10);
+    shape(lamp, 0, a * 0.089, 0, 0.167, 0.008, 0.167, trim, 10);
+    shape(lamp, a * 0.039, 0.191, 0, 0.008, 0.119, 0.008, bronze).rotation.z =
+      a * 0.39;
+  }
+  shape(lamp, 0, 0.125, 0, 0.219, 0.045, 0.219, bronze, 3);
+  shape(lamp, 0, 0.245, 0, 0.061, 0.009, 0.009, trim);
+  for (let i = 0; i < 8; i++) {
+    let bar = node(lamp);
+    bar.rotation.y = (i * Math.PI) / 4;
+    shape(bar, 0, 0, 0.078, 0.009, 0.19, 0.009, bronze);
+    for (let a of [-1, 1])
+      shape(bar, 0, a * 0.061, 0.079, 0.005, 0.078, 0.005, trim).rotation.z =
+        0.81;
+  }
+  shape(blade, 0, 0.529, 0, 0.044, 0.867, 0.016, "bdcbd3");
+  shape(blade, 0, 0.524, 0, 0.012, 0.846, 0.019, "879fad");
+  shape(blade, 0, 1, 0, 0.043, 0.078, 0.015, "bdcbd3", 0.1);
+  shape(blade, 0, 0.089, 0, 0.15, 0.037, 0.054, "8a7960", 1);
+  shape(blade, 0, 0.078, 0, 0.074, 0.066, 0.064, trim, 1);
+  shape(blade, 0, -0.035, 0, 0.031, 0.242, 0.031, wood, 10);
+  for (let i = 0; i < 9; i++)
+    shape(blade, 0, -0.141 + i * 0.024, 0, 0.034, 0.005, 0.034, trim, 10);
+  shape(blade, 0, -0.169, 0, 0.044, 0.04, 0.044, "a59c87", 10);
   let facing = 0,
     walk = 0,
     blend = 0,
@@ -100,8 +123,8 @@ export function player() {
         .addInPlaceFromFloats(-0.035, -0.25, 0.06);
       blade.position
         .copyFrom(localPos(right))
-        .addInPlaceFromFloats(0.04, -0.068, 0.045);
-      blade.rotation.set(2.03 - cut * 1.4, cut * 1.9 - 0.17, -0.3);
+        .addInPlaceFromFloats(0.026, -0.074, 0.035);
+      blade.rotation.set(2.23 - cut * 1.4, cut * 1.9 + 0.12, -0.47);
     });
   });
   function pose(

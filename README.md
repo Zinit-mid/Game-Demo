@@ -53,3 +53,18 @@ blender -b -t 4 -P tailor.py -- kenji_formal.glb
 npm install --no-save --package-lock=false @gltf-transform/core@4.5.1 @gltf-transform/functions@4.5.1
 node pack-avatar.mjs
 ```
+
+## An · mẫu 3D 0.3
+
+Mở An-3D.html để xem riêng nhân vật. Kéo ngang hoặc dọc để xoay, dùng bánh xe chuột để thu phóng. Có thể chọn Cận mặt, Sau lưng, Toàn thân, Xoay 360°, Đi bộ và Soi đèn. Chọn lại nút đang sáng để tắt chuyển động tương ứng.
+
+- npm ci và npm run studio tạo showroom/studio.html có nhúng mô hình, chạy trực tiếp trên trình duyệt có WebGL.
+- npm run build tạo bản game có cùng nhân vật. npm test kiểm tra logic trò chơi.
+- hero.glb chứa nhân vật, trang phục, khung xương, Idle_Rig và Walk_Rig. Kiếm và đèn được gắn riêng trong avatar.ts để dùng trong chiến đấu và khi soi.
+- Tạo lại GLB từ thư mục gốc bằng Blender 4.3.2 với lệnh bên dưới. Dùng cùng kenji_formal.glb của phiên bản 0.2 đã ghi nguồn trong ASSETS.md. Giữ face.png trong thư mục làm việc. Lệnh thay hero.glb nên giữ bản sao nếu đã tự chỉnh sửa.
+
+```
+blender -b -t 4 -P an.py -- kenji_formal.glb
+```
+
+Để khôi phục bản cũ, lấy hero.glb và avatar.ts của commit afeb7cc08770fae30a92c4459419e9df4c582981. tailor.py và pack-avatar.mjs dành riêng cho 0.2.
